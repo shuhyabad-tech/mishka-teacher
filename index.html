@@ -1,1 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мишка-Учитель 🐻</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:18px;
+ font-family:Arial,sans-serif;
+ background:#f2edff;color:#30264b;
+}
+.app{max-width:650px;margin:auto}
+header{text-align:center;padding:20px}
+.bear{font-size:85px}
+h1{color:#7950c9;margin:8px}
+.card{
+ background:white;padding:20px;margin:14px 0;
+ border-radius:22px;
+ box-shadow:0 5px 18px #6040a018;
+}
+label{display:block;font-weight:bold;margin:14px 0 7px}
+select,input,textarea{
+ width:100%;padding:13px;border:2px solid #e4d8ff;
+ border-radius:12px;font-size:16px;background:white;
+ color:#30264b;
+}
+button{
+ width:100%;padding:15px;margin-top:12px;
+ border:0;border-radius:13px;
+ background:#8055ce;color:white;
+ font-size:16px;font-weight:bold;
+}
+button.secondary{background:#eee7ff;color:#6542a6}
+.result{
+ background:#f7f3ff;padding:15px;
+ border-radius:14px;line-height:1.6;
+ white-space:pre-wrap;margin-top:15px;
+}
+.small{text-align:center;color:#887da1;font-size:13px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="bear">🐻📚</div>
+ <h1>Мишка-Учитель</h1>
+ <p>Учимся легко и интересно! 💜</p>
+</header>
 
+<div class="card">
+ <h2>📚 Начнём урок!</h2>
+ <label>Выбери класс</label>
+ <select id="grade">
+  <option>5 класс</option><option>6 класс</option>
+  <option selected>7 класс</option><option>8 класс</option>
+  <option>9 класс</option><option>10 класс</option>
+  <option>11 класс</option>
+ </select>
+
+ <label>Выбери предмет</label>
+ <select id="subject">
+  <option>Математика</option><option>Алгебра</option>
+  <option>Геометрия</option><option>Русский язык</option>
+  <option>Литература</option><option>История</option>
+  <option>Биология</option><option>География</option>
+  <option>Физика</option><option>Английский язык</option>
+  <option>Химия</option>
+ </select>
+
+ <label>Напиши тему урока</label>
+ <input id="topic" placeholder="Например: дроби">
+ <button onclick="lesson()">🐻 Начать урок</button>
+</div>
+
+<div class="card">
+ <h2>📝 Контрольная работа</h2>
+ <label>Сколько заданий?</label>
+ <select id="count">
+  <option>5</option><option>10</option><option>15</option>
+ </select>
+ <button onclick="test()">Создать контрольную</button>
+</div>
+
+<div class="card">
+ <h2>💬 Спроси Мишку</h2>
+ <textarea id="question" rows="3" placeholder="Напиши свой вопрос..."></textarea>
+ <button onclick="ask()">Задать вопрос</button>
+ <div id="answer" class="result">Здесь появится ответ Мишки 🐻</div>
+</div>
+<p class="small">Мишка-Учитель · 2026–2027 💜</p>
+</div>
+
+<script>
+function getInfo(){
+ return {
+  grade:document.getElementById('grade').value,
+  subject:document.getElementById('subject').value,
+  topic:document.getElementById('topic').value.trim()
+ };
+}
+function show(text){
+ document.getElementById('answer').textContent=text;
+}
+function lesson(){
+ let x=getInfo();
+ if(!x.topic){show('Сначала напиши тему урока!');return}
+ show('🐻 Отлично!\\n\\nТвой урок:\\nКласс: '+x.grade+
+ '\\nПредмет: '+x.subject+'\\nТема: '+x.topic+
+ '\\n\\nЗдесь будет подробное объяснение темы с примерами.');
+}
+function test(){
+ let x=getInfo();
+ if(!x.topic){show('Сначала напиши тему урока!');return}
+ show('🐻 Контрольная по теме «'+x.topic+'»\\nПредмет: '+x.subject+
+ '\\nКоличество заданий: '+document.getElementById('count').value+
+ '\\n\\nДля настоящих заданий по теме нужно подключить ИИ.');
+}
+function ask(){
+ let q=document.getElementById('question').value.trim();
+ if(!q){show('Напиши вопрос для Мишки!');return}
+ show('🐻 Я получил твой вопрос: «'+q+
+ '»\\n\\nЧтобы отвечать на любые вопросы, нужно подключить ИИ. Скоро научим меня этому!');
+}
+</script>
+</body>
+</html>
